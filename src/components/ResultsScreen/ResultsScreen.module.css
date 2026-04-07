@@ -1,0 +1,77 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+}
+
+.header { text-align: center; }
+
+.grade { font-size: 2rem; font-weight: 800; margin-bottom: 0.25rem; }
+
+.difficulty { color: var(--color-text-muted); font-size: 0.875rem; text-transform: capitalize; }
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  background: var(--color-surface-2);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+}
+
+.statValue { font-size: 1.75rem; font-weight: 800; }
+
+.statLabel { font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.2rem; }
+
+.breakdown { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.breakdownTitle {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.answerRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.correct { background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.2); }
+.wrong   { background: rgba(239, 68, 68, 0.1);  border: 1px solid rgba(239, 68, 68, 0.2); }
+
+.answerNum   { font-weight: 700; color: var(--color-text-muted); width: 24px; }
+.answerStatus { font-size: 1rem; width: 20px; }
+.answerPts   { margin-left: auto; font-weight: 600; }
+.answerTime  { color: var(--color-text-muted); }
+
+.restartBtn {
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  width: 100%;
+}
+
+.restartBtn:hover { background: var(--color-primary-hover); transform: translateY(-1px); }

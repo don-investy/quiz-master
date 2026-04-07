@@ -1,0 +1,17 @@
+.container { display: flex; flex-direction: column; gap: 0.375rem; }
+
+.label { font-size: 0.8rem; color: var(--color-text-muted); font-weight: 500; }
+
+.track {
+  height: 6px;
+  background: var(--color-surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #a78bfa);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
