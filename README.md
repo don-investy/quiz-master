@@ -1,73 +1,59 @@
-# React + TypeScript + Vite
+# Quiz Master
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A fast-paced trivia quiz web app built with React, TypeScript, and Vite. Answer one question at a time against a countdown timer, build streaks for bonus multipliers, and track your score across 10 questions.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **10 questions per game** across three difficulty levels: Easy, Medium, Hard
+- **Countdown timer** per question — 20s (Easy) / 15s (Medium) / 10s (Hard)
+- **Streak bonuses** — 3× streak = 2× multiplier, 5× streak = 3× multiplier
+- **Score display** with real-time multiplier indicator
+- **Results screen** showing score, accuracy, and total time
+- **Double-click guard** — answer is locked in immediately, no re-submission
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 + TypeScript + Vite
+- CSS Modules for component styles
+- Vitest + @testing-library/react for unit tests
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open [http://localhost:5173](http://localhost:5173) in your browser.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and build for production |
+| `npm run preview` | Preview the production build |
+| `npm test` | Run all tests once |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run lint` | Run ESLint |
+
+## Scoring
+
+| Condition | Points |
+|---|---|
+| Correct answer | 100 × multiplier |
+| Streak ≥ 3 | 2× multiplier |
+| Streak ≥ 5 | 3× multiplier |
+| Wrong or timeout | 0 pts, streak resets |
+
+## Project Structure
+
+```
+src/
+  components/       # UI components (AnswerOption, QuestionCard, TimerDisplay, …)
+  data/             # Question bank
+  hooks/            # useQuiz, useTimer
+  types/            # Shared TypeScript types
+  utils/            # Pure scoring helpers
+  __tests__/        # Unit tests
 ```
